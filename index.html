@@ -1028,9 +1028,10 @@ $('#book').addEventListener('submit',e=>{
  const back=new T.DirectionalLight(0xffdf9e,1.2);back.position.set(4,3,-5);sc.add(back);
  sc.add(new T.AmbientLight(0xfff2dc,.12));
 
- /* it always turns, about 20 seconds a round. A drag moves it directly, a flick speeds it up and picks the direction */
- const SPIN=reduce?0:.32;
- let yaw=reduce?-.62:-1.1,v=reduce?0:1.5,way=1,drag=false,lx=0,lt=0,raf=0,last=0,seen=true,late=0,ratio=Math.min(devicePixelRatio,2);
+ /* it always turns, slowly. A drag moves it directly, a flick speeds it up and picks the direction.
+    To change the pace, edit SPIN: smaller is slower, .14 is about 45 seconds a round */
+ const SPIN=reduce?0:.14;
+ let yaw=reduce?-.62:-.85,v=SPIN,way=1,drag=false,lx=0,lt=0,raf=0,last=0,seen=true,late=0,ratio=Math.min(devicePixelRatio,2);
  const paint=()=>{db.rotation.y=yaw;r.render(sc,cam)};
  const size=()=>{
   const w=box.clientWidth,h=box.clientHeight,wide=innerWidth>760;if(!w||!h)return;
@@ -1054,7 +1055,7 @@ $('#book').addEventListener('submit',e=>{
  cv.addEventListener('pointermove',e=>{
   if(!drag)return;
   const by=(e.clientX-lx)*.006,s=Math.max(.008,(e.timeStamp-lt)/1000);
-  yaw+=by;v=Math.max(-7,Math.min(7,v*.5+by/s*.5));lx=e.clientX;lt=e.timeStamp;
+  yaw+=by;v=Math.max(-2.5,Math.min(2.5,v*.5+by/s*.5));lx=e.clientX;lt=e.timeStamp;
  });
  const up=e=>{
   if(!drag)return;
