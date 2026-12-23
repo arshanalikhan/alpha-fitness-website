@@ -288,6 +288,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box
 .coach .cost{margin-top:0}
 .coach h3+.per{margin-top:8px}
 .coach .btn{margin-top:16px}
+/* the plan the gym recommends: a gold frame with the label in its corner */
+.coach{position:relative;box-shadow:inset 0 0 0 1px var(--gold)}
+.rec{position:absolute;top:0;right:0;padding:4px 14px;border-radius:0 12px 0 8px;background:var(--gold);color:var(--on-gold);font-size:14px;line-height:20px;font-weight:500;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.pick .rec{background:var(--on-gold);color:var(--ink)}
 .extras{display:grid;grid-template-columns:3fr 4fr 5fr;gap:16px;margin-top:40px;color:var(--ink2)}
 .extras li{padding:16px 24px 0 0;border-top:1px solid var(--hair)}
 
@@ -356,6 +360,8 @@ footer a:hover{color:var(--ink)}
  .names button{position:static;transform:none}
  .bay-info{grid-template-columns:repeat(2,minmax(0,1fr))}
  .plan svg{height:72px;margin-bottom:24px}
+ .coach>div:first-child{padding-top:52px}
+ .rec{left:24px;right:auto;border-radius:0 0 8px 8px}
  .duo{gap:40px}
  .tool{padding:32px}
  .hero-txt{max-width:44%}
@@ -732,7 +738,7 @@ footer a:hover{color:var(--ink)}
     <button class="btn" type="button">Choose Platinum</button>
    </article>
    <article class="plan coach">
-    <div><h3>Personal training</h3><p class="per">One to one, with your own training and diet plan</p></div>
+    <div><p class="rec">Recommended</p><h3>Personal training</h3><p class="per">One to one, with your own training and diet plan</p></div>
     <div><p class="cost"></p><p class="per"></p><button class="btn" type="button" data-l="0">Choose 4 weeks</button></div>
     <div><p class="cost"></p><p class="per"></p><button class="btn" type="button" data-l="1">Choose 12 weeks</button></div>
    </article>
