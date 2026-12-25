@@ -336,8 +336,9 @@ footer a:hover{color:var(--ink)}
 .mbar{display:none}
 
 /* room for the chat button */
-@media(max-width:1480px){
- .has-ask .hint{right:160px}
+@media(min-width:761px){
+ .has-ask .hint{right:max(290px,(100% - 1200px)/2)}
+ .has-ask footer{padding-bottom:96px}
 }
 @media(min-width:1001px) and (max-width:1160px){
  .links{gap:20px}
@@ -412,7 +413,7 @@ footer a:hover{color:var(--ink)}
  footer .wrap{flex-wrap:wrap}
  footer p{flex:1 1 calc(100% - 140px)}
  .mbar{display:flex;position:fixed;left:20px;right:20px;bottom:16px;z-index:40;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.6);transition:transform .3s var(--ease),opacity .3s var(--ease)}
- .has-ask .mbar{right:142px}
+ .has-ask .mbar{right:94px}
  .has-ask .hint{right:auto;left:20px;bottom:16px}
  .mbar.away{transform:translateY(12px);opacity:0;pointer-events:none;visibility:hidden}
 }
@@ -1039,7 +1040,7 @@ $('#book').addEventListener('submit',e=>{
 });
 
 /* the chat (chat.js) answers from the same facts as this page */
-window.GYM={PLANS,LENGTHS,COACH,COACHING,OFFER,HOURS,WHATSAPP,offerOn,rupees,quote,istNow,clock,span,status,setPlan};
+window.GYM={PLANS,LENGTHS,COACH,COACHING,OFFER,HOURS,WHATSAPP,offerOn,rupees,quote,istNow,clock,span,status,setPlan,look:'hex'};
 
 /* hero: a hex dumbbell turning slowly on rubber flooring. It stops drawing when it is off screen.
    If a device can't draw it, or stops being able to, a picture of it takes its place */
@@ -1148,6 +1149,9 @@ const show3d=()=>{
   cam.position.set(0,dist*.4,dist*.92);cam.lookAt(0,.62,0);sc.fog.near=dist*1.02;sc.fog.far=dist*1.75;
   cam.setViewOffset(w,h,wide?-w*.2:0,wide?-h*.02:0,w,h);cam.updateProjectionMatrix();paint();
  };
+ /* on a phone the chat covers the whole screen, so the scene rests until it closes (chat.js) */
+ const covered=()=>document.documentElement.classList.contains('ask-full');
+ addEventListener('ask-closed',()=>{if(seen)go()});
  const tick=t=>{
   raf=0;const dt=Math.min(.12,last?(t-last)/1000:.016);last=t;
   if(!drag){v+=(SPIN*way-v)*(1-Math.exp(-2*dt));yaw+=v*dt}
@@ -1155,7 +1159,7 @@ const show3d=()=>{
   /* if the device can't keep up, draw a little softer instead of slower */
   late=dt>.03?late+1:Math.max(0,late-1);
   if(late>45&&ratio>1){ratio=Math.max(1,ratio*.75);late=0;size()}
-  if(seen&&(SPIN||drag||Math.abs(v)>.01))go();else last=0;
+  if(seen&&!covered()&&(SPIN||drag||Math.abs(v)>.01))go();else last=0;
  };
  const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
  cv.addEventListener('pointerdown',e=>{drag=true;v=0;lx=e.clientX;lt=e.timeStamp;cv.setPointerCapture(e.pointerId);$('#hint').style.opacity=0;go()});
