@@ -43,6 +43,8 @@
  /* one gold. It marks the main action and whatever you picked */
  --gold:#d9b24a;--gold2:#e6c264;--on-gold:#14110a;
  --ease:cubic-bezier(.22,1,.36,1);
+ /* the chat: its text, quiet text, text on gold, and plates that load while it writes */
+ --ask-text:var(--ink);--ask-soft:var(--ink2);--ask-dark:var(--on-gold);--ask-size:16px;--ask-plate-w:7px;--ask-plate-h:24px;--ask-plate-r:2px;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -333,6 +335,10 @@ footer a:hover{color:var(--ink)}
 
 .mbar{display:none}
 
+/* room for the chat button */
+@media(max-width:1480px){
+ .has-ask .hint{right:160px}
+}
 @media(min-width:1001px) and (max-width:1160px){
  .links{gap:20px}
  .links a:last-child{display:none}
@@ -406,6 +412,8 @@ footer a:hover{color:var(--ink)}
  footer .wrap{flex-wrap:wrap}
  footer p{flex:1 1 calc(100% - 140px)}
  .mbar{display:flex;position:fixed;left:20px;right:20px;bottom:16px;z-index:40;box-shadow:inset 0 1px 0 rgba(255,255,255,.24),0 8px 24px rgba(0,0,0,.6);transition:transform .3s var(--ease),opacity .3s var(--ease)}
+ .has-ask .mbar{right:142px}
+ .has-ask .hint{right:auto;left:20px;bottom:16px}
  .mbar.away{transform:translateY(12px);opacity:0;pointer-events:none;visibility:hidden}
 }
 @media(max-width:420px){
@@ -1030,6 +1038,9 @@ $('#book').addEventListener('submit',e=>{
  m.querySelector('a').href=url;
 });
 
+/* the chat (chat.js) answers from the same facts as this page */
+window.GYM={PLANS,LENGTHS,COACH,COACHING,OFFER,HOURS,WHATSAPP,offerOn,rupees,quote,istNow,clock,span,status,setPlan};
+
 /* hero: a hex dumbbell turning slowly on rubber flooring. It stops drawing when it is off screen.
    If a device can't draw it, or stops being able to, a picture of it takes its place */
 const show3d=()=>{
@@ -1169,5 +1180,6 @@ const show3d=()=>{
 try{show3d()}catch(e){console.warn('3D scene not shown:',e);$('#scene').classList.add('still')}
 }
 </script>
+<script src="chat.js" defer></script>
 </body>
 </html>
